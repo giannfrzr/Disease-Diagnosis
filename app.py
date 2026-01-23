@@ -1,24 +1,30 @@
-import streamlit as st
-import pandas as pd
-import numpy as np
-from io import StringIO
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import LabelEncoder
-import matplotlib.pyplot as plt
+from flask import Flask, render_template, request, jsonify
+import os
 
-st.set_page_config(page_title="Medical Diagnosis Assistant", layout="wide")
+app = Flask(__name__)
 
-st.title("🩺 Medical Diagnosis Assistant")
-st.markdown(
-    """
-    A simple Streamlit app to train a diagnosis model from a symptoms dataset, 
-    make predictions from manual inputs or batch CSV uploads, and visualize results.
-    **Instructions**
-    - If the dataset includes categorical symptoms, they will be encoded automatically.
-    - Use the sidebar to choose between manual input and CSV upload for predictions.
-    """
-)
+@app.route('/')
+def home():
+    return render_template('home.html')
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+@app.route('/skills')
+def skills():
+    return render_template('skills.html')
+
+@app.route('/portfolio')
+def portfolio():
+    return render_template('portfolio.html')
+
+@app.route('/contact')
+def contact():
+    return render_template('contact.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)
 
 # Load dataset
 @st.cache_data
